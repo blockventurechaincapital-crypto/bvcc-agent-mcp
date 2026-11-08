@@ -50,8 +50,12 @@ Generated from the catalog and tagged by class:
 | Class | Tools |
 |-------|-------|
 | 🟢 read | `getAgentStatus`, `getCapabilities`, `getNativeBalance`, `getTokenBalances`, `getRemaining`, `needsApproval` |
-| 🟡 simulate | `buildSwapPlan`, `dryRunSendNative`, `dryRunSendToken`, `dryRunSwapV3`, `dryRunSwapV4` |
-| 🔴 write | `sendNative`, `sendToken`, `approve`, `swapV3`, `swapV4`, `swapToNative`, `swapFromNative` |
+| 🟡 simulate | `buildSwapPlan`, `dryRunSendNative`, `dryRunSendToken`, `dryRunSwapV3`, `dryRunSwapV4`, `dryRunWrapNative`, `dryRunUnwrapNative` |
+| 🔴 write | `sendNative`, `sendToken`, `approve`, `swapV3`, `swapV4`, `swapToNative`, `swapFromNative`, `wrapNative`, `unwrapNative` |
+
+`wrapNative` / `unwrapNative` turn ETH into WETH and back, one to one. Moving between ETH
+and WETH is not a swap: `swapFromNative` with WETH as the output, or `swapToNative` with
+WETH as the input, does the same wrap or unwrap.
 
 A 0.15% BVCC agent fee is charged automatically on-chain on agent actions, separate
 from gas and from your spend budget.
@@ -177,12 +181,12 @@ are independent and combine. If an agent will never touch lending, leaving those
 tools out is one less thing it can get wrong:
 
 ```bash
-BVCC_MCP_MODULES=core              # wallet + swaps    (18 + 2 guides = 20)
+BVCC_MCP_MODULES=core              # wallet + swaps    (22 + 2 guides = 24)
 BVCC_MCP_MODULES=aave              # Aave lending      (19 + 2 = 21)
 BVCC_MCP_MODULES=lp                # Uniswap liquidity (14 + 2 = 16)
-BVCC_MCP_MODULES=core,aave,lp      # everything (= unset)  (51 + 2 = 53)
+BVCC_MCP_MODULES=core,aave,lp      # everything (= unset)  (55 + 2 = 57)
 BVCC_MCP_MODULES=core
-BVCC_MCP_READONLY=true             # read-only wallet  (11 + 2 = 13)
+BVCC_MCP_READONLY=true             # read-only wallet  (13 + 2 = 15)
 ```
 
 The two guide tools (`listGuides`, `getGuide`, module `meta`) are always exposed on

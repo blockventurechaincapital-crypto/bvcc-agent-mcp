@@ -68,6 +68,8 @@ KEY FACTS:
 - The contract enforces every limit. A blocked action reverts on-chain — read the
   returned humanMessage/suggestedAction and adjust; do not retry blindly.
 - write tools move funds (annotated destructive). read/simulate tools do not.
+- A write that returns "NotYetConfirmed" or "SubmissionUnknown" may already be on-chain:
+  do NOT repeat it. Check its txHash (or the balances) first, and tell the user.
 - A failed result carries "retryable". If it is false, do NOT repeat the call with the
   same parameters: change the amount, check balances (getTokenBalances), or ask the owner.
 - To move a whole balance on wallet V5, leave room for the agent fee: send at most what
@@ -78,6 +80,8 @@ KEY FACTS:
   call again with allowOutOfRange: true and it is opened.
 - Transactions sent by this server end with an 8-byte tag naming the tool (MCP) and its
   version — nothing about the user or the wallet.
+- ETH ↔ WETH is not a swap: use wrapNative (ETH → WETH) and unwrapNative (WETH → ETH).
+  A single-hop swap from a token to itself is refused before any gas.
 - If getAgentStatus returns "updateAvailable", tell the user once that a newer version of
   this server is out (current → latest), with its command and changelogUrl. Do not repeat it.
 - Wallet V5 (getCapabilities reports walletVersion): a limit of 0 allows nothing and an

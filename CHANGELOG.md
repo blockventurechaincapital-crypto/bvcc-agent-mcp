@@ -8,6 +8,30 @@ The SDK is bundled into this package, so updating the MCP is all a tool user nee
 to get new capabilities (e.g. a future Aave release) — see **Upgrading** in the
 README.
 
+## [0.4.0] — 2026-11-08
+
+Bundles `@bvcc/agent-sdk` 0.4.0. 57 tools (was 53).
+
+### Fixed
+- **Wrapping ETH into WETH.** `swapFromNative` with WETH as the output reverted every
+  time, because it added a swap from WETH to WETH, which has no pool. It now only wraps.
+  `swapToNative` with WETH as the input now only unwraps.
+
+### Added
+- **`wrapNative` / `unwrapNative`** and **`dryRunWrapNative` / `dryRunUnwrapNative`**:
+  ETH to WETH and back, one to one. WETH has to be in `allowedProtocols`; on wallet V5,
+  only where `getCapabilities` reports `canWrapNative`.
+- **An operation is never done twice.** A write is reported as done only once it is
+  confirmed on-chain. One that may be on-chain but is not confirmed comes back as
+  `NotYetConfirmed` or `SubmissionUnknown`, with its `txHash` and `retryable: false`, and
+  the server instructions tell the agent not to repeat it. Operations go out one at a
+  time, so two in a row no longer collide.
+- On wallet V5, `swapV4` with `nativeOut` is refused before any gas, with the way round,
+  instead of a generic validation failure from the chain.
+- A single-hop swap from a token to itself is refused before any gas, with
+  `retryable: false`, and is not quoted first. The server instructions and the `swaps`
+  guide now say that moving between ETH and WETH is a wrap, not a swap.
+
 ## [0.3.1] — 2026-11-04
 
 Bundles `@bvcc/agent-sdk` 0.3.1.

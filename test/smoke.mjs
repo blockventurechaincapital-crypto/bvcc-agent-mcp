@@ -93,6 +93,7 @@ const EXPECTED_CORE = [
   "dryRunSwapV4", "getAgentStatus", "getCapabilities", "getNativeBalance",
   "getRemaining", "getTokenBalances", "needsApproval", "sendNative", "sendToken",
   "swapFromNative", "swapToNative", "swapV3", "swapV4",
+  "wrapNative", "unwrapNative", "dryRunWrapNative", "dryRunUnwrapNative",
   ...META,
 ].sort();
 
@@ -113,9 +114,9 @@ function assert(cond, msg) {
 
 const core = await runCase("core mode", { BVCC_MCP_MODULES: "core" }, true);
 console.log(`\n[${core.label}] ${core.ids.length} tools`);
-assert(core.ids.length === 20, "exposes 20 tools (18 core + 2 meta guides)");
+assert(core.ids.length === 24, "exposes 24 tools (22 core + 2 meta guides)");
 assert(JSON.stringify(core.ids) === JSON.stringify(EXPECTED_CORE), "core tool ids match catalog");
-assert(core.writes.length === 7, "7 core tools flagged destructive (writes)");
+assert(core.writes.length === 9, "9 core tools flagged destructive (writes)");
 assert(core.allHaveNetwork, "every tool exposes an optional `network` selector");
 assert(core.stderr.includes("multi-network"), "startup banner reports multi-network");
 assert(core.instructions.includes("updateAvailable"), "instructions tell the agent to report updateAvailable once");
@@ -128,7 +129,7 @@ assert(
 
 const ro = await runCase("read-only mode", { BVCC_MCP_READONLY: "true", BVCC_MCP_MODULES: "core" }, false);
 console.log(`\n[${ro.label}] ${ro.ids.length} tools`);
-assert(ro.ids.length === 13, "read-only exposes 13 tools (11 core reads + 2 meta guides, no writes)");
+assert(ro.ids.length === 15, "read-only exposes 15 tools (13 core reads + 2 meta guides, no writes)");
 assert(ro.writes.length === 0, "no destructive tools in read-only mode");
 assert(ro.stderr.includes("mode=read-only"), "startup banner reports read-only mode");
 
@@ -166,7 +167,7 @@ try {
 
   const fromFile = await runCase("env-file", { BVCC_ENV_FILE: envFile }, true, { baseEnv: cleanEnv });
   console.log(`\n[${fromFile.label}] ${fromFile.ids.length} tools`);
-  assert(fromFile.ids.length === 20, "starts with config read entirely from BVCC_ENV_FILE");
+  assert(fromFile.ids.length === 24, "starts with config read entirely from BVCC_ENV_FILE");
   assert(fromFile.stderr.includes("chain=56"), "env-file value applied (chain=56 from file)");
 
   // Case: host env WINS over the env file (precedence). File says 56, host says 42161.
