@@ -10,6 +10,8 @@
 
 # @bvcc/agent-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-blockventurechaincapital-crypto-bvcc-agent-mcp-5e72b45a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-blockventurechaincapital-crypto-bvcc-agent-mcp-5e72b45a)
+
 **Model Context Protocol server for a BVCC Agent Wallet.** It lets MCP-speaking
 AI runtimes — Claude Code, Cursor, the Claude desktop app — operate a BVCC Agent
 Wallet on-chain: check balances and limits, plan and simulate swaps, send tokens,
